@@ -361,6 +361,16 @@
       "decision": "ignore",
       "madeAt": 1658819605568,
       "expiresAt": 1661411590253
+    },
+    "1250194|@fellesdatakatalog/internal-footer>@skatteetaten/frontend-components>i18next": {
+      "decision": "ignore",
+      "madeAt": 1795902731635,
+      "expiresAt": 1798494731635
+    },
+    "1250194|@fellesdatakatalog/internal-header>@skatteetaten/frontend-components>i18next": {
+      "decision": "ignore",
+      "madeAt": 1795902731635,
+      "expiresAt": 1798494731635
     }
   },
   "rules": {},
