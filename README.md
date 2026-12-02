@@ -8,7 +8,7 @@ context on this application, see the [Harvesting](https://github.com/Informasjon
 ## Getting started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/en/download/) >=22
+- [Node.js](https://nodejs.org/en/download/) >=22.15
 - [npm](https://www.npmjs.com/get-npm) >=10.2.3
 - [Docker](https://www.docker.com/get-started)
 - [docker-compose](https://docs.docker.com/compose/install/)
@@ -34,7 +34,7 @@ Start the development server:
 npm run start
 ```
 
-Go to http://localhost:8080
+Go to http://localhost:8137
 
 ### Run locally using docker compose
 ```bash
