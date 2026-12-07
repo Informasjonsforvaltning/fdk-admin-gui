@@ -11,27 +11,38 @@ on:
 jobs:
   build-and-deploy-production:
     name: Deploy to prod on merge to main branch
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/build-deploy.yaml@main
     with:
       app_name: fdk-admin-gui
       environment: prod
       gh_environment: prod
       cluster: digdir-fdk-prod
+      workload_identity: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_PROD_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_PROD_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_PROD_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 
   deploy-to-demo:
     needs: build-and-deploy-production
     name: Deploy to demo if prod-deploy is successful
+    permissions:
+      contents: read
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/deploy.yaml@main
     with:
       app_name: fdk-admin-gui
       environment: demo
       gh_environment: demo
       cluster: digdir-fdk-dev
+      workload_identity: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_DEV_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_DEV_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_DEV_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
