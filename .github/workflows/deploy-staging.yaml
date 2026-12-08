@@ -12,7 +12,7 @@ on:
 jobs:
   build-and-deploy-staging:
     name: Call reusable workflow when pull request is created
-    if: github.event.pull_request.draft == false
+    if: ${{ github.actor != 'dependabot[bot]' && github.event.pull_request.draft == false }}
     permissions:
       contents: read
       packages: write
@@ -29,6 +29,11 @@ jobs:
       WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_DEV_WIF_PROVIDER }}
       DEPLOY_SA: ${{ secrets.DIGDIR_FDK_DEV_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+  build-image:
+    name: Build and test image on PR from dependabot
+    if: ${{ github.actor == 'dependabot[bot]' && github.event_name == 'pull_request' }}
+    uses: Informasjonsforvaltning/workflows/.github/workflows/build.yaml@main
 
   build-dev-image:
     name: Build and test dev image on PR from dependabot
