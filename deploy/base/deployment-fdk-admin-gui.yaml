@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fdk-admin-gui
+  labels:
+    fdk.service: fdk-admin-gui
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      fdk.service: fdk-admin-gui
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        fdk.service: fdk-admin-gui
+    spec:
+      containers:
+        - name: fdk-admin-gui
+          image: fdk-admin-gui
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: OIDC_ISSUER
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak
+                  key: KEYCLOAK_OIDC_ISSUER
+            - name: FDK_BASE_URI
+              valueFrom:
+                secretKeyRef:
+                  name: commonurl
+                  key: FDK_BASE_URI
+            - name: FDK_HARVEST_ADMIN_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: commonurl
+                  key: ADMIN_API_BASE_URI
+            - name: FDK_REGISTRATION_BASE_URI
+              valueFrom:
+                secretKeyRef:
+                  name: commonurl
+                  key: CATALOG_PORTAL_BASE_URI
+            - name: ORGANIZATION_CATALOG_URI
+              valueFrom:
+                secretKeyRef:
+                  name: commonurl
+                  key: ORGANIZATION_CATALOG_BASE_URI
+            - name: FDK_CMS_BASE_URI
+              valueFrom:
+                secretKeyRef:
+                  name: commonurl
+                  key: FDK_CMS_BASE_URI
+            - name: USE_DEMO_LOGO
+              valueFrom:
+                secretKeyRef:
+                  name: common
+                  key: USE_DEMO_LOGO
+                  optional: true
+          resources:
+            requests:
+              memory: "32Mi"
+              cpu: "1m"
+            limits:
+              memory: "32Mi"
+      restartPolicy: Always

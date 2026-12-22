@@ -1,0 +1,11 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - service-fdk-admin-gui.yaml
+  - deployment-fdk-admin-gui.yaml
+
+images:
+  - name: fdk-admin-gui
+    newName: ghcr.io/informasjonsforvaltning/fdk-admin-gui
+    newTag: $(GIT_COMMIT_SHA)
