@@ -33,6 +33,7 @@ import ServiceMessages from '../../../service-messages';
 
 import {
   DataSource,
+  DataSourceStatus,
   Filter,
   HarvestCurrentState,
   Organization,
@@ -48,7 +49,7 @@ interface Props {
   fetchingDataSources: boolean;
   dataSources: DataSource[];
   harvestStatus?: HarvestCurrentState[];
-  datasourceStatuses: Record<string, HarvestCurrentState[]>;
+  datasourceStatuses: Partial<Record<string, DataSourceStatus>>;
   snackbarVariant?: SnackbarVariant;
   saveError: string | null;
   saveSucceeded: boolean;
@@ -419,7 +420,7 @@ const DataSourcesPage: FC<Props> = ({
                 key={dataSourceItem.id}
                 dataSourceItem={dataSourceItem}
                 organization={getOrganization(dataSourceItem.publisherId)}
-                harvestStates={datasourceStatuses[dataSourceItem.id]}
+                harvestStatus={datasourceStatuses[dataSourceItem.id]}
                 onDataSourceItemHarvest={harvestDataSourceItem}
                 onDataSourceHarvestStatus={showDataSourceItemHarvestStatus}
                 onDataSourceItemEdit={showDataSourceItemEditor}

@@ -18,17 +18,13 @@ import ImportIcon from '../../images/import-icon.svg';
 import EditIcon from '../../images/edit-icon.svg';
 import RemoveIcon from '../../images/remove-circle-icon.svg';
 
-import type {
-  DataSource,
-  HarvestCurrentState,
-  Organization
-} from '../../types';
+import type { DataSource, DataSourceStatus, Organization } from '../../types';
 import { DataType } from '../../types/enums';
 
 interface Props {
   dataSourceItem: DataSource;
   organization?: Organization;
-  harvestStates?: HarvestCurrentState[];
+  harvestStatus?: DataSourceStatus;
   onDataSourceItemHarvest: (id: string, organizationId: string) => void;
   onDataSourceHarvestStatus: (id: string, organizationId: string) => void;
   onDataSourceItemEdit: (id: string, organizationId: string) => void;
@@ -51,7 +47,7 @@ const DataSourceItem: FC<Props> = ({
     active
   },
   organization,
-  harvestStates,
+  harvestStatus,
   onDataSourceItemHarvest,
   onDataSourceHarvestStatus,
   onDataSourceItemEdit,
@@ -136,13 +132,14 @@ const DataSourceItem: FC<Props> = ({
     COMPLETED: 'Fullført',
     FAILED: 'Feilet'
   };
-  const states = harvestStates ?? [];
+  const statusError = typeof harvestStatus === 'string' ? harvestStatus : null;
+  const states = Array.isArray(harvestStatus) ? harvestStatus : [];
   const stateForType = states.find(
     s => s.dataType?.toLowerCase() === dataType?.toLowerCase()
   );
   const anyState = states[0];
   const displayState = stateForType ?? anyState;
-  let statusLabel: string | null = null;
+  let statusLabel = statusError;
   if (displayState) {
     statusLabel = displayState.errorMessage
       ? 'Feilet'
@@ -155,7 +152,7 @@ const DataSourceItem: FC<Props> = ({
         {statusLabel && isActive && (
           <SC.StatusBadge
             $dataType={dataType}
-            $hasError={!!displayState?.errorMessage}
+            $hasError={!!statusError || !!displayState?.errorMessage}
           >
             {statusLabel}
           </SC.StatusBadge>

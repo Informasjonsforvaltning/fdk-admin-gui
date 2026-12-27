@@ -101,7 +101,11 @@ export default function reducer(
         fromJS(action.payload.states)
       );
     case FETCH_DATASOURCE_STATUS_FAILED:
-      return state;
+      // The status dialog may already have loaded a result for this source.
+      return state.updateIn(
+        ['datasourceStatuses', action.payload.id],
+        status => status ?? action.payload.message
+      );
     case HARVEST_STATUS_SUCCEEDED:
       return state
         .set('harvestStatus', fromJS(action.payload.states))
