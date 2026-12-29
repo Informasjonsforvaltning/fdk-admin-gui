@@ -34,9 +34,9 @@
     "build:webpack:dev": "cross-env TS_NODE_PROJECT=tsconfig.webpack.json webpack --config webpack/dev.config.ts",
     "build:webpack:prod": "cross-env TS_NODE_PROJECT=tsconfig.webpack.json webpack --config webpack/prod.config.ts",
     "build:webpack:stats": "cross-env TS_NODE_PROJECT=tsconfig.webpack.json webpack --config webpack/stats.config.ts",
-    "lint:project": "eslint --ext tsx,ts,jsx,js,json,html ./",
-    "lint:project:fix": "eslint --ext tsx,ts,jsx,js,json,html ./ --fix",
-    "lint:staged:fix": "eslint --ext tsx,ts,jsx,js,json,html --fix",
+    "lint:project": "cross-env DISABLE_V8_COMPILE_CACHE=1 eslint --ext tsx,ts,jsx,js,json,html ./",
+    "lint:project:fix": "cross-env DISABLE_V8_COMPILE_CACHE=1 eslint --ext tsx,ts,jsx,js,json,html ./ --fix",
+    "lint:staged:fix": "cross-env DISABLE_V8_COMPILE_CACHE=1 eslint --ext tsx,ts,jsx,js,json,html --fix",
     "test": "run-s clean:coverage test:jest",
     "test:verbose": "run-s clean:coverage test:jest:verbose",
     "test:coverage": "run-s clean:coverage test:jest:coverage",
@@ -82,7 +82,10 @@
     "qs": "^6.16.1",
     "glob@>=9.0.0": "^14.0.7",
     "minimatch@>=7.0.0": "^11.0.10",
-    "i18next": "^26.7.2"
+    "i18next": "^26.7.2",
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   },
   "dependencies": {
     "@fellesdatakatalog/alert": "^0.1.11",
