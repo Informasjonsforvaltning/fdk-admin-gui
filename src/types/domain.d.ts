@@ -48,6 +48,9 @@ export interface HarvestCurrentState {
   updatedAt?: string;
 }
 
+/** A status response (possibly empty) or a user-facing fetch error. */
+export type DataSourceStatus = HarvestCurrentState[] | string;
+
 export interface PhaseEventCounts {
   initiatingEventsCount?: number;
   harvestingEventsCount?: number;

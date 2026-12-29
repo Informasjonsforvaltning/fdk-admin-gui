@@ -1,7 +1,12 @@
 import React, { ComponentType, memo } from 'react';
 import { connect } from 'react-redux';
 import { bindActionCreators, Dispatch } from 'redux';
-import { DataSource, HarvestCurrentState, SnackbarVariant } from '../../types';
+import {
+  DataSource,
+  DataSourceStatus,
+  HarvestCurrentState,
+  SnackbarVariant
+} from '../../types';
 
 import * as actions from './redux/actions';
 
@@ -13,7 +18,7 @@ export interface Props {
   saveError: string | null;
   saveSucceeded: boolean;
   harvestStatus?: HarvestCurrentState[];
-  datasourceStatuses: Record<string, HarvestCurrentState[]>;
+  datasourceStatuses: Partial<Record<string, DataSourceStatus>>;
 }
 
 const withDataSources = (Component: ComponentType<any>) => {

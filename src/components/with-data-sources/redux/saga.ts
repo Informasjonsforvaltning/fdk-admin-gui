@@ -18,13 +18,14 @@ import {
 import { DataSource, HarvestCurrentState } from '../../../types';
 
 const { FDK_HARVEST_ADMIN_HOST } = env;
+const MAX_CONCURRENT_STATUS_REQUESTS = 5;
 
 function* fetchStatusForDataSource(
   authorization: string,
   dataSource: DataSource
 ) {
+  const { id, publisherId } = dataSource;
   try {
-    const { id, publisherId } = dataSource;
     const { data, status } = yield call(
       axios.get,
       `${FDK_HARVEST_ADMIN_HOST}/organizations/${publisherId}/datasources/${id}/status`,
@@ -39,21 +40,31 @@ function* fetchStatusForDataSource(
           data as HarvestCurrentState[]
         )
       );
+      return;
     }
   } catch {
-    // Silently ignore per-datasource failures; status will remain undefined
+    // Rejected requests and unexpected responses share the same fallback.
   }
+  yield put(actions.fetchDataSourceStatusFailed(id, 'Status utilgjengelig'));
 }
 
 function* fetchStatusesForDataSources(
   authorization: string,
   dataSources: DataSource[]
 ) {
-  yield all(
-    dataSources.map((ds: DataSource) =>
-      call(fetchStatusForDataSource, authorization, ds)
-    )
+  let nextIndex = 0;
+  function* worker() {
+    while (nextIndex < dataSources.length) {
+      const dataSource = dataSources[nextIndex++];
+      yield call(fetchStatusForDataSource, authorization, dataSource);
+    }
+  }
+
+  const workerCount = Math.min(
+    MAX_CONCURRENT_STATUS_REQUESTS,
+    dataSources.length
   );
+  yield all(Array.from({ length: workerCount }, () => call(worker)));
 }
 
 function* fetchDataSourcesRequested() {
